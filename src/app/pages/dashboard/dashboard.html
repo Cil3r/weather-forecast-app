@@ -1,0 +1,124 @@
+<app-navbar></app-navbar>
+
+<!-- SPINNER GLOBAL -->
+<div *ngIf="loading" class="spinner-overlay">
+  <div class="spinner"></div>
+</div>
+
+<div class="container page">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab === 'search'" (click)="activeTab = 'search'">
+      🔍 {{ 'SEARCH' | translate }}
+    </button>
+    <button class="tab" [class.active]="activeTab === 'favorites'" (click)="activeTab = 'favorites'">
+      ⭐ {{ 'FAVORITES' | translate }}
+    </button>
+    <button class="tab" [class.active]="activeTab === 'history'" (click)="activeTab = 'history'">
+      🕐 {{ 'HISTORY' | translate }}
+    </button>
+  </div>
+
+  <!-- TAB: SEARCH -->
+  <div *ngIf="activeTab === 'search'">
+    <div class="search-bar">
+    <input class="input" type="text" [(ngModel)]="city"
+  [placeholder]="'SEARCH' | translate" />
+      <button class="btn btn-primary" (click)="search()" [disabled]="loading">
+       {{ 'SEARCH_BTN' | translate }}
+      </button>
+    </div>
+
+    <div *ngIf="error" class="error-msg">{{ error | translate }}</div>
+
+    <!-- WEATHER CARD -->
+    <div *ngIf="weather" class="weather-card card">
+      <div class="weather-main">
+        <div class="weather-info">
+          <h2>{{ weather.name }}, {{ weather.sys.country }}</h2>
+          <div class="weather-temp">{{ weather.main.temp | number:'1.0-0' }}°C</div>
+          <div class="weather-desc">{{ weather.weather[0].description }}</div>
+          <div class="weather-details">
+            <span>💧 {{ 'HUMIDITY' | translate }}: {{ weather.main.humidity }}%</span>
+            <span>💨 {{ 'WIND' | translate }}: {{ weather.wind.speed }} m/s</span>
+            <span>🌡️ {{ 'FEELS_LIKE' | translate }}: {{ weather.main.feels_like | number:'1.0-0' }}°C</span>
+          </div>
+        </div>
+        <div class="weather-icon">
+          <img [src]="getWeatherIcon(weather.weather[0].icon)" [alt]="weather.weather[0].description" />
+        </div>
+      </div>
+      <button class="btn btn-outline" style="margin-top: 12px;" (click)="addFavorite()">
+        ⭐ {{ 'ADD_FAVORITE' | translate }}
+      </button>
+      <div *ngIf="favoriteSuccess" class="success-msg">
+  ✅ Adicionado aos favoritos!
+</div>
+    </div>
+
+    <!-- FORECAST -->
+    <div *ngIf="forecast.length > 0">
+      <h3 class="section-title">{{ 'FORECAST' | translate }}</h3>
+      <div class="forecast-grid">
+        <div *ngFor="let day of forecast" class="forecast-card card">
+          <div class="forecast-day">{{ getDay(day.dt) }}</div>
+          <img [src]="getWeatherIcon(day.weather[0].icon)" [alt]="day.weather[0].description" width="48" />
+          <div class="forecast-temp">{{ day.main.temp | number:'1.0-0' }}°C</div>
+          <div class="forecast-desc">{{ day.weather[0].description }}</div>
+        </div>
+      </div>
+      
+        <!-- GRÁFICO DE TEMPERATURA -->
+<div *ngIf="forecast.length > 0" class="chart-card card">
+  <h3 class="section-title">📈 Temperatura nos próximos 5 dias</h3>
+  <canvas id="forecastChart"></canvas>
+</div>
+    </div>
+  </div>
+
+  <!-- TAB: FAVORITES -->
+  <div *ngIf="activeTab === 'favorites'">
+    <div *ngIf="favorites.length === 0" class="empty-msg">
+      {{ 'NO_FAVORITES' | translate }}
+    </div>
+    <div class="list-grid">
+      <div *ngFor="let fav of favorites" class="list-card card">
+        <div class="list-info">
+          <strong>{{ fav.name }}</strong>
+          <span>{{ fav.country }}</span>
+        </div>
+        <div class="list-actions">
+          <button class="btn btn-outline" (click)="searchFavorite(fav.name)">🔍</button>
+          <button class="btn btn-danger" (click)="removeFavorite(fav.id)">🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: HISTORY -->
+  <div *ngIf="activeTab === 'history'">
+    <div class="history-header">
+      <button class="btn btn-outline" (click)="exportCSV()">
+        📥 {{ 'EXPORT_CSV' | translate }}
+      </button>
+      <button class="btn btn-danger" (click)="clearHistory()">
+        🗑️ {{ 'CLEAR_HISTORY' | translate }}
+      </button>
+    </div>
+    <div *ngIf="history.length === 0" class="empty-msg">
+      {{ 'NO_HISTORY' | translate }}
+    </div>
+    <div class="list-grid">
+      <div *ngFor="let item of history" class="list-card card">
+        <div class="list-info">
+          <strong>{{ item.city_name }}</strong>
+          <span>{{ item.weather_data.main.temp | number:'1.0-0' }}°C — {{ item.weather_data.weather[0].description }}</span>
+          <small>{{ item.searched_at | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+        <img [src]="getWeatherIcon(item.weather_data.weather[0].icon)" width="40" />
+      </div>
+    </div>
+  </div>
+
+</div>

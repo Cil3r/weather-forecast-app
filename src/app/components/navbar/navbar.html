@@ -1,0 +1,27 @@
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a routerLink="/dashboard" class="nav-brand">
+      🌤️ {{ 'APP_TITLE' | translate }}
+    </a>
+
+    <div class="nav-actions">
+      <span class="nav-user">{{ userName }}</span>
+
+      <a *ngIf="isAdmin" routerLink="/admin" class="btn btn-outline" style="padding: 6px 12px; font-size: 13px;">
+        {{ 'ADMIN' | translate }}
+      </a>
+
+      <button class="btn btn-outline icon-btn" (click)="toggleLang()" title="Idioma">
+        {{ currentLang === 'pt' ? '🇵🇹 PT' : '🇬🇧 EN' }}
+      </button>
+
+      <button class="btn btn-outline icon-btn" (click)="toggleTheme()">
+        {{ isDark ? '☀️' : '🌙' }}
+      </button>
+
+      <button class="btn btn-outline" (click)="logout()" style="padding: 6px 12px; font-size: 13px;">
+        {{ 'LOGOUT' | translate }}
+      </button>
+    </div>
+  </div>
+</nav>

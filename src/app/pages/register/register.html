@@ -1,0 +1,37 @@
+<div class="auth-page">
+  <div class="auth-card card">
+    <div class="auth-header">
+      <h1>🌤️ {{ 'APP_TITLE' | translate }}</h1>
+      <p>{{ 'REGISTER' | translate }}</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>{{ 'NAME' | translate }}</label>
+        <input class="input" type="text" [(ngModel)]="name" name="name" required />
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'EMAIL' | translate }}</label>
+        <input class="input" type="email" [(ngModel)]="email" name="email" required />
+      </div>
+
+      <div class="form-group">
+        <label>{{ 'PASSWORD' | translate }}</label>
+        <input class="input" type="password" [(ngModel)]="password" name="password" required />
+      </div>
+
+      <div *ngIf="error" class="error-msg">{{ error | translate }}</div>
+      <div *ngIf="success" class="success-msg">{{ success | translate }}</div>
+
+      <button class="btn btn-primary w-full" type="submit" [disabled]="loading">
+        {{ loading ? '...' : ('REGISTER' | translate) }}
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <span>{{ 'HAS_ACCOUNT' | translate }}</span>
+      <a routerLink="/login">{{ 'LOGIN' | translate }}</a>
+    </div>
+  </div>
+</div>

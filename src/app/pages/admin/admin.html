@@ -1,0 +1,37 @@
+<app-navbar></app-navbar>
+
+<div class="container page">
+  <h2 class="page-title">{{ 'ADMIN' | translate }} — {{ 'USERS' | translate }}</h2>
+
+  <div *ngIf="loading" class="empty-msg">A carregar...</div>
+
+  <div class="table-wrap card" *ngIf="!loading">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>{{ 'NAME' | translate }}</th>
+          <th>{{ 'EMAIL' | translate }}</th>
+          <th>Role</th>
+          <th>Data</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td><span class="badge" [class.badge-admin]="user.role === 'admin'">{{ user.role }}</span></td>
+          <td>{{ user.created_at | date:'dd/MM/yyyy' }}</td>
+          <td>
+            <button class="btn btn-danger" style="padding: 4px 10px; font-size: 12px;"
+              (click)="deleteUser(user.id)" *ngIf="user.role !== 'admin'">
+              {{ 'DELETE' | translate }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
